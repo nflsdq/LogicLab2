@@ -57,7 +57,7 @@ const ResultScreen: React.FC<ResultScreenProps> = ({ navigation, route }) => {
           toValue: 1,
           duration: 2000,
           easing: Easing.linear,
-          useNativeDriver: true,
+          useNativeDriver: false,
         })
       ).start();
     }
@@ -99,241 +99,154 @@ const ResultScreen: React.FC<ResultScreenProps> = ({ navigation, route }) => {
   };
 
   const SignalFlowVisualizer = () => {
+    const isInputAActive = inputA === '1';
+    const isInputBActive = inputB === '1';
+    const isOutputActive = output === '1';
+
     return (
-      <View className="mb-6 rounded-2xl bg-gradient-to-br from-slate-800 to-slate-900 p-6 ">
-        <Text className="mb-6 text-center text-base font-bold text-white">
-          Circuit Diagram
-        </Text>
-        
-        <View className="relative items-center justify-center" style={{ minHeight: 280 }}>
-          <View className="absolute left-0 top-0">
-            <Animated.View 
-              className={`h-16 w-16 items-center justify-center rounded-xl border-2 shadow-lg ${
-                inputA === '1' 
-                  ? 'border-green-400 bg-green-500 shadow-green-500/50' 
-                  : 'border-gray-500 bg-gray-600 shadow-gray-600/30'
-              }`}
-              style={{ 
-                opacity: inputA === '1' ? pulseOpacity : 0.7,
-                transform: [{ scale: inputA === '1' ? pulseScale : 1 }],
-              }}>
-              <Text className="text-[10px] font-bold text-white">INPUT A</Text>
-              <Text className="text-2xl font-bold text-white">{inputA}</Text>
-            </Animated.View>
-          </View>
-
-          <View className="absolute left-16 top-8" style={{ width: 120, height: 80 }}>
-            <View className="absolute left-0 top-0 flex-row">
-              <View className={`h-1 w-24 rounded ${
-                inputA === '1' ? 'bg-green-400' : 'bg-gray-500'
-              }`} />
-              <Animated.View 
-                className={`absolute h-1 w-4 rounded ${
-                  inputA === '1' ? 'bg-green-300 shadow-lg shadow-green-300/50' : 'bg-gray-400'
-                }`}
-                style={{
-                  transform: [{
-                    translateX: flowAnim.interpolate({
-                      inputRange: [0, 1],
-                      outputRange: [0, 80],
-                    })
-                  }]
-                }}
-              />
-            </View>
-            
-            <View className="absolute left-24 top-[-3px]">
-              <View className={`h-2 w-2 rounded-full ${
-                inputA === '1' ? 'bg-green-400' : 'bg-gray-500'
-              }`} />
-            </View>
-            
-            <View className="absolute left-24 top-0">
-              <View className={`h-20 w-1 rounded ${
-                inputA === '1' ? 'bg-green-400' : 'bg-gray-500'
-              }`} />
-              <Animated.View 
-                className={`absolute h-4 w-1 rounded ${
-                  inputA === '1' ? 'bg-green-300 shadow-lg shadow-green-300/50' : 'bg-gray-400'
-                }`}
-                style={{
-                  transform: [{
-                    translateY: flowAnim.interpolate({
-                      inputRange: [0, 1],
-                      outputRange: [0, 64],
-                    })
-                  }]
-                }}
-              />
-            </View>
-            
-            <View className="absolute left-24 top-20 flex-row">
-              <View className={`h-1 w-12 rounded ${
-                inputA === '1' ? 'bg-green-400' : 'bg-gray-500'
-              }`} />
-              <Animated.View 
-                className={`absolute h-1 w-3 rounded ${
-                  inputA === '1' ? 'bg-green-300 shadow-lg shadow-green-300/50' : 'bg-gray-400'
-                }`}
-                style={{
-                  transform: [{
-                    translateX: flowAnim.interpolate({
-                      inputRange: [0, 1],
-                      outputRange: [0, 36],
-                    })
-                  }]
-                }}
-              />
-            </View>
-          </View>
-
-          <View className="absolute bottom-0 left-0">
-            <Animated.View 
-              className={`h-16 w-16 items-center justify-center rounded-xl border-2 shadow-lg ${
-                inputB === '1' 
-                  ? 'border-green-400 bg-green-500 shadow-green-500/50' 
-                  : 'border-gray-500 bg-gray-600 shadow-gray-600/30'
-              }`}
-              style={{ 
-                opacity: inputB === '1' ? pulseOpacity : 0.7,
-                transform: [{ scale: inputB === '1' ? pulseScale : 1 }],
-              }}>
-              <Text className="text-[10px] font-bold text-white">INPUT B</Text>
-              <Text className="text-2xl font-bold text-white">{inputB}</Text>
-            </Animated.View>
-          </View>
-
-          <View className="absolute bottom-8 left-16" style={{ width: 120, height: 80 }}>
-            <View className="absolute bottom-0 left-0 flex-row">
-              <View className={`h-1 w-24 rounded ${
-                inputB === '1' ? 'bg-green-400' : 'bg-gray-500'
-              }`} />
-              <Animated.View 
-                className={`absolute h-1 w-4 rounded ${
-                  inputB === '1' ? 'bg-green-300 shadow-lg shadow-green-300/50' : 'bg-gray-400'
-                }`}
-                style={{
-                  transform: [{
-                    translateX: flowAnim.interpolate({
-                      inputRange: [0, 1],
-                      outputRange: [0, 80],
-                    })
-                  }]
-                }}
-              />
-            </View>
-            
-            <View className="absolute bottom-[-3px] left-24">
-              <View className={`h-2 w-2 rounded-full ${
-                inputB === '1' ? 'bg-green-400' : 'bg-gray-500'
-              }`} />
-            </View>
-            
-            <View className="absolute bottom-0 left-24">
-              <View className={`h-20 w-1 rounded ${
-                inputB === '1' ? 'bg-green-400' : 'bg-gray-500'
-              }`} />
-              <Animated.View 
-                className={`absolute bottom-0 h-4 w-1 rounded ${
-                  inputB === '1' ? 'bg-green-300 shadow-lg shadow-green-300/50' : 'bg-gray-400'
-                }`}
-                style={{
-                  transform: [{
-                    translateY: flowAnim.interpolate({
-                      inputRange: [0, 1],
-                      outputRange: [0, -64],
-                    })
-                  }]
-                }}
-              />
-            </View>
-            
-            <View className="absolute bottom-20 left-24 flex-row">
-              <View className={`h-1 w-12 rounded ${
-                inputB === '1' ? 'bg-green-400' : 'bg-gray-500'
-              }`} />
-              <Animated.View 
-                className={`absolute h-1 w-3 rounded ${
-                  inputB === '1' ? 'bg-green-300 shadow-lg shadow-green-300/50' : 'bg-gray-400'
-                }`}
-                style={{
-                  transform: [{
-                    translateX: flowAnim.interpolate({
-                      inputRange: [0, 1],
-                      outputRange: [0, 36],
-                    })
-                  }]
-                }}
-              />
-            </View>
-          </View>
-
-          <View className="absolute" style={{ left: '50%', top: '50%', marginLeft: -40, marginTop: -40 }}>
-            <Animated.View 
-              className="items-center justify-center rounded-2xl border-4 border-cyan-400 bg-slate-700 px-4 py-3 shadow-xl shadow-cyan-400/30"
-              style={{
-                transform: [{ scale: pulseScale }],
-              }}>
-              <MaterialCommunityIcons 
-                name={getGateIconName(logicGate)} 
-                size={48} 
-                color="#22d3ee" 
-              />
-              <Text className="mt-1 text-xs font-bold text-cyan-400">{logicGate}</Text>
-            </Animated.View>
-          </View>
-
-          <View className="absolute right-16" style={{ width: 80, top: '50%', marginTop: -0.5 }}>
-            <View className="flex-row">
-              <View className={`h-1 w-full rounded ${
-                output === '1' ? 'bg-green-400' : 'bg-red-400'
-              }`} />
-              <Animated.View 
-                className={`absolute h-1 w-4 rounded ${
-                  output === '1' ? 'bg-green-300 shadow-lg shadow-green-300/50' : 'bg-red-300 shadow-lg shadow-red-300/50'
-                }`}
-                style={{
-                  transform: [{
-                    translateX: flowAnim.interpolate({
-                      inputRange: [0, 1],
-                      outputRange: [0, 64],
-                    })
-                  }]
-                }}
-              />
-            </View>
-          </View>
-
-          <View className="absolute right-0" style={{ top: '50%', marginTop: -32 }}>
-            <Animated.View 
-              className={`h-20 w-20 items-center justify-center rounded-xl border-2 shadow-lg ${
-                output === '1' 
-                  ? 'border-green-400 bg-green-500 shadow-green-500/50' 
-                  : 'border-red-400 bg-red-500 shadow-red-500/50'
-              }`}
-              style={{ 
-                opacity: pulseOpacity,
-                transform: [{ scale: pulseScale }],
-              }}>
-              <Text className="text-[10px] font-bold text-white">OUTPUT</Text>
-              <Text className="text-3xl font-bold text-white">{output}</Text>
-              <Text className="text-[10px] font-bold text-white">{getOutputLabel()}</Text>
-            </Animated.View>
-          </View>
+      <View className="mb-6 overflow-hidden rounded-3xl border border-gray-100 bg-white shadow-sm">
+        <View className="border-b border-gray-100 bg-gray-50/50 px-6 py-4">
+          <Text className="text-center text-sm font-bold tracking-wider text-gray-500 uppercase">
+            Circuit Simulation
+          </Text>
         </View>
         
-        <View className="mt-6 flex-row justify-around border-t border-slate-700 pt-4">
-          <View className="items-center">
-            <View className={`mb-1 h-3 w-3 rounded-full ${inputA === '1' ? 'bg-green-400' : 'bg-gray-500'}`} />
-            <Text className="text-xs font-medium text-gray-300">A: {inputA}</Text>
+        <View className="relative h-64 w-full items-center justify-center p-4">
+          {/* Connection Lines Layer - Background */}
+          <View className="absolute inset-0">
+            {/* Trace from Input A to Gate */}
+            <View className="absolute top-[25%] h-[2px] bg-gray-200" style={{ left: '20%', width: '30%' }} />
+            {isInputAActive && (
+              <Animated.View 
+                className="absolute top-[25%] h-[2px] bg-blue-500 shadow-sm shadow-blue-500"
+                style={{ 
+                  left: '20%', 
+                  width: flowAnim.interpolate({
+                    inputRange: [0, 1],
+                    outputRange: ['0%', '30%']
+                  }) 
+                }} 
+              />
+            )}
+
+            {/* Trace from Input B to Gate */}
+            <View className="absolute top-[75%] h-[2px] bg-gray-200" style={{ left: '20%', width: '30%' }} />
+            {isInputBActive && (
+              <Animated.View 
+                className="absolute top-[75%] h-[2px] bg-blue-500 shadow-sm shadow-blue-500"
+                style={{ 
+                  left: '20%', 
+                  width: flowAnim.interpolate({
+                    inputRange: [0, 1],
+                    outputRange: ['0%', '30%']
+                  }) 
+                }} 
+              />
+            )}
+
+            {/* Vertical connector for Inputs to Gate center */}
+            <View className="absolute left-[50%] top-[25%] h-[50%] w-[2px] bg-gray-200" />
+            
+            {/* Trace from Gate to Output */}
+            <View className="absolute top-[50%] h-[2px] bg-gray-200" style={{ right: '20%', width: '30%' }} />
+            {isOutputActive && (
+              <Animated.View 
+                className="absolute top-[50%] h-[2px] bg-green-500 shadow-sm shadow-green-500"
+                style={{ 
+                  left: '50%', 
+                  width: flowAnim.interpolate({
+                    inputRange: [0, 1],
+                    outputRange: ['0%', '30%']
+                  }) 
+                }} 
+              />
+            )}
           </View>
-          <View className="items-center">
-            <View className={`mb-1 h-3 w-3 rounded-full ${inputB === '1' ? 'bg-green-400' : 'bg-gray-500'}`} />
-            <Text className="text-xs font-medium text-gray-300">B: {inputB}</Text>
+
+          {/* Components Layer */}
+          
+          {/* Input A Node */}
+          <View className="absolute left-[5%] top-[15%] items-center">
+            <Animated.View 
+              className={`h-14 w-14 items-center justify-center rounded-2xl border-2 shadow-sm ${
+                isInputAActive 
+                  ? 'border-blue-500 bg-blue-500 shadow-blue-200' 
+                  : 'border-gray-200 bg-white'
+              }`}
+              style={{ transform: [{ scale: isInputAActive ? pulseScale : 1 }] }}
+            >
+              <Text className={`text-xl font-bold ${isInputAActive ? 'text-white' : 'text-gray-400'}`}>
+                {inputA}
+              </Text>
+            </Animated.View>
+            <Text className="mt-2 text-xs font-semibold text-gray-500">INPUT A</Text>
           </View>
-          <View className="items-center">
-            <View className={`mb-1 h-3 w-3 rounded-full ${output === '1' ? 'bg-green-400' : 'bg-red-400'}`} />
-            <Text className="text-xs font-medium text-gray-300">Out: {output}</Text>
+
+          {/* Input B Node */}
+          <View className="absolute left-[5%] bottom-[5%] items-center">
+            <Animated.View 
+              className={`h-14 w-14 items-center justify-center rounded-2xl border-2 shadow-sm ${
+                isInputBActive 
+                  ? 'border-blue-500 bg-blue-500 shadow-blue-200' 
+                  : 'border-gray-200 bg-white'
+              }`}
+              style={{ transform: [{ scale: isInputBActive ? pulseScale : 1 }] }}
+            >
+              <Text className={`text-xl font-bold ${isInputBActive ? 'text-white' : 'text-gray-400'}`}>
+                {inputB}
+              </Text>
+            </Animated.View>
+            <Text className="mt-2 text-xs font-semibold text-gray-500">INPUT B</Text>
+          </View>
+
+          {/* Logic Gate Component */}
+          <View className="absolute left-[42%] top-[38%] items-center z-10">
+            <View className="h-20 w-20 items-center justify-center rounded-full bg-white border-4 border-gray-800 shadow-lg">
+              <MaterialCommunityIcons 
+                name={getGateIconName(logicGate)} 
+                size={40} 
+                color="#1f2937" 
+              />
+            </View>
+            <View className="mt-2 rounded-full bg-gray-800 px-3 py-1">
+              <Text className="text-xs font-bold text-white">{logicGate}</Text>
+            </View>
+          </View>
+
+          {/* Output Node */}
+          <View className="absolute right-[5%] top-[43%] items-center">
+            <Animated.View 
+              className={`h-16 w-16 items-center justify-center rounded-2xl border-2 shadow-md ${
+                isOutputActive 
+                  ? 'border-green-500 bg-green-500 shadow-green-200' 
+                  : 'border-red-400 bg-white'
+              }`}
+              style={{ 
+                opacity: isOutputActive ? pulseOpacity : 1,
+                transform: [{ scale: isOutputActive ? pulseScale : 1 }] 
+              }}
+            >
+              <Text className={`text-2xl font-bold ${isOutputActive ? 'text-white' : 'text-red-400'}`}>
+                {output}
+              </Text>
+            </Animated.View>
+            <Text className="mt-2 text-xs font-semibold text-gray-500">OUTPUT</Text>
+          </View>
+        </View>
+
+        {/* Legend / Status Footer */}
+        <View className="flex-row justify-around border-t border-gray-100 bg-gray-50 p-4">
+          <View className="flex-row items-center gap-2">
+            <View className={`h-2 w-2 rounded-full ${isInputAActive ? 'bg-blue-500' : 'bg-gray-300'}`} />
+            <Text className="text-xs text-gray-600">Signal A</Text>
+          </View>
+          <View className="flex-row items-center gap-2">
+            <View className={`h-2 w-2 rounded-full ${isInputBActive ? 'bg-blue-500' : 'bg-gray-300'}`} />
+            <Text className="text-xs text-gray-600">Signal B</Text>
+          </View>
+          <View className="flex-row items-center gap-2">
+            <View className={`h-2 w-2 rounded-full ${isOutputActive ? 'bg-green-500' : 'bg-red-400'}`} />
+            <Text className="text-xs font-bold text-gray-700">Result</Text>
           </View>
         </View>
       </View>
@@ -407,7 +320,7 @@ const ResultScreen: React.FC<ResultScreenProps> = ({ navigation, route }) => {
                   </View>
                   
                   {/* Light Rays when ON */}
-                  {output === '1' && (
+                  {/* {output === '1' && (
                     <View className="absolute inset-0">
                       <View className="absolute -left-8 -top-8 h-2 w-2 rounded-full bg-yellow-300" />
                       <View className="absolute -right-8 -top-8 h-2 w-2 rounded-full bg-yellow-300" />
@@ -416,7 +329,7 @@ const ResultScreen: React.FC<ResultScreenProps> = ({ navigation, route }) => {
                       <View className="absolute left-12 -top-10 h-2 w-2 rounded-full bg-yellow-300" />
                       <View className="absolute right-12 -top-10 h-2 w-2 rounded-full bg-yellow-300" />
                     </View>
-                  )}
+                  )} */}
                 </Animated.View>
                 
                 {/* Bulb Connector/Neck */}

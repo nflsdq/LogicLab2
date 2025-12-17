@@ -28,7 +28,7 @@
         {
           "cameraPermission": "Allow the app to access your camera to scan."
         }
-      ],
+      ]
     ],
     "orientation": "portrait",
     "icon": "./assets/icon.png",

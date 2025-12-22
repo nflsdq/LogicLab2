@@ -96,19 +96,7 @@ const gates: GateCard[] = [
     intuition: 'Mirip sakelar hotel: lampu menyala bila hanya satu sakelar berbeda.',
     inputs: ['A', 'B'],
     output: 'A ⊕ B',
-  },
-  // {
-  //   key: 'xnor',
-  //   title: 'XNOR Gate',
-  //   color: '#f054a5',
-  //   bgColor: 'rgba(240, 84, 165, 0.15)',
-  //   icon: 'gate-xnor',
-  //   definition: 'Kebalikan XOR: 1 jika kedua input sama.',
-  //   rule: 'Output 1 bila input identik.',
-  //   intuition: 'Seperti sensor yang menyala hanya bila dua tombol dalam posisi sama.',
-  //   inputs: ['A', 'B'],
-  //   output: '¬(A ⊕ B)',
-  // },
+  }
 ];
 
 const BasicLogicGatesScreen: React.FC<BasicLogicGatesScreenProps> = ({ navigation }) => {

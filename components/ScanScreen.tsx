@@ -43,7 +43,6 @@ const ScanScreen: React.FC<ScanScreenProps> = ({ navigation, route }) => {
   const cameraRef = useRef<CameraView>(null);
   const fromResult = route?.params?.fromResult ?? false;
 
-  // TensorFlow states
   const [isModelLoading, setIsModelLoading] = useState(true);
   const [inputModel, setInputModel] = useState<tf.LayersModel | null>(null);
   const [gateModel, setGateModel] = useState<tf.LayersModel | null>(null);
@@ -53,7 +52,6 @@ const ScanScreen: React.FC<ScanScreenProps> = ({ navigation, route }) => {
     confidence: number;
   } | null>(null);
 
-  // Initialize TensorFlow and load both models
   useEffect(() => {
     let isMounted = true;
 
@@ -61,11 +59,9 @@ const ScanScreen: React.FC<ScanScreenProps> = ({ navigation, route }) => {
       try {
         setIsModelLoading(true);
         
-        // Initialize TensorFlow.js
         const tfReady = await initTensorFlow();
         if (!tfReady || !isMounted) return;
         
-        // Load both models in parallel
         const [loadedInputModel, loadedGateModel] = await Promise.all([
           loadInputModel(),
           loadGateModel(),
@@ -153,7 +149,6 @@ const ScanScreen: React.FC<ScanScreenProps> = ({ navigation, route }) => {
       return;
     }
 
-    // Check if correct model is available
     if ((scanStep === 'input-a' || scanStep === 'input-b') && !inputModel) {
       Alert.alert('Error', 'Input model tidak tersedia');
       return;
@@ -175,7 +170,6 @@ const ScanScreen: React.FC<ScanScreenProps> = ({ navigation, route }) => {
         throw new Error('Gagal mengambil foto');
       }
 
-      // Use AI model for input prediction (step input-a and input-b)
       if (scanStep === 'input-a' || scanStep === 'input-b') {
         const result = await predictInput(inputModel!, photo.uri);
 
@@ -224,7 +218,6 @@ const ScanScreen: React.FC<ScanScreenProps> = ({ navigation, route }) => {
           );
         }
       } else if (scanStep === 'logic-gate') {
-        // Use AI model for gate prediction
         const result = await predictGate(gateModel!, photo.uri);
 
         if (!result) {
@@ -323,7 +316,6 @@ const ScanScreen: React.FC<ScanScreenProps> = ({ navigation, route }) => {
     return { text: 'Loading AI...', color: 'bg-gray-500/90', icon: 'robot-off' };
   };
 
-  // Loading screen while models are loading
   if (isModelLoading) {
     return (
       <View className="flex-1 items-center justify-center bg-[#f4f8ff]">
@@ -349,7 +341,6 @@ const ScanScreen: React.FC<ScanScreenProps> = ({ navigation, route }) => {
           ref={cameraRef}
           style={StyleSheet.absoluteFillObject}
           facing={facing}>
-          {/* Camera Overlay */}
           <View className="flex-1 justify-between bg-black/20 p-6">
             <View className="items-center pt-12">
               <View className="flex-row items-center justify-center gap-2 rounded-full bg-black/50 px-4 py-2 backdrop-blur-md">
@@ -366,7 +357,6 @@ const ScanScreen: React.FC<ScanScreenProps> = ({ navigation, route }) => {
             </View>
 
             <View className="items-center justify-center">
-              {/* Scanning Frame */}
               <View className="relative h-72 w-72">
                 <View className="absolute left-0 top-0 h-8 w-8 border-l-4 border-t-4 border-white" />
                 <View className="absolute right-0 top-0 h-8 w-8 border-r-4 border-t-4 border-white" />
@@ -374,7 +364,6 @@ const ScanScreen: React.FC<ScanScreenProps> = ({ navigation, route }) => {
                 <View className="absolute bottom-0 right-0 h-8 w-8 border-b-4 border-r-4 border-white" />
                 <View className="flex-1 bg-transparent" />
                 
-                {/* Prediction Result Overlay */}
                 {lastPrediction && (
                   <View className="absolute -bottom-24 left-0 right-0 items-center">
                      <View className="rounded-xl bg-green-500 px-6 py-3 shadow-lg">
@@ -389,7 +378,6 @@ const ScanScreen: React.FC<ScanScreenProps> = ({ navigation, route }) => {
                 )}
               </View>
 
-              {/* Previous Steps Indicators */}
               {(scannedData.inputA || scannedData.inputB) && (
                 <View className="absolute -top-32 flex-row gap-2">
                   {scannedData.inputA && (
@@ -406,7 +394,6 @@ const ScanScreen: React.FC<ScanScreenProps> = ({ navigation, route }) => {
               )}
             </View>
 
-            {/* Controls */}
             <View className="items-center pb-8">
               <View className="flex-row items-center justify-center gap-8">
                 <TouchableOpacity
@@ -456,7 +443,6 @@ const ScanScreen: React.FC<ScanScreenProps> = ({ navigation, route }) => {
       <ScrollView className="flex-1" contentContainerStyle={{ flexGrow: 1 }}>
         <View className="flex-1 px-6 pt-32 pb-10">
           <View className="mx-auto w-full max-w-md">
-            {/* Header Section */}
             <View className="mb-8">
               <View className="flex-row items-end justify-between">
                 <View>
@@ -474,7 +460,6 @@ const ScanScreen: React.FC<ScanScreenProps> = ({ navigation, route }) => {
               </Text>
             </View>
 
-            {/* Progress Bar */}
             <View className="mb-8 h-2 w-full overflow-hidden rounded-full bg-gray-200">
               <View
                 className="h-full bg-black transition-all duration-500 ease-in-out"
@@ -489,7 +474,6 @@ const ScanScreen: React.FC<ScanScreenProps> = ({ navigation, route }) => {
               />
             </View>
 
-            {/* Current Step Card */}
             <View className="mb-6 overflow-hidden rounded-3xl bg-white p-6 shadow-sm border border-gray-100">
               <View className="mb-6 items-center">
                 <View className="mb-4 flex h-20 w-20 items-center justify-center rounded-full bg-blue-50">
@@ -514,7 +498,6 @@ const ScanScreen: React.FC<ScanScreenProps> = ({ navigation, route }) => {
               </TouchableOpacity>
             </View>
 
-            {/* Results Summary */}
             {(scannedData.inputA || scannedData.inputB) && (
               <View className="rounded-3xl bg-white p-6 shadow-sm border border-gray-100">
                 <Text className="mb-4 text-base font-bold text-black">Hasil Scan Sementara</Text>
@@ -548,7 +531,6 @@ const ScanScreen: React.FC<ScanScreenProps> = ({ navigation, route }) => {
               </View>
             )}
 
-            {/* Instruction Tip */}
             <View className="mt-6 flex-row items-start gap-3 rounded-xl bg-blue-50 p-4">
               <MaterialCommunityIcons name="information" size={24} color="#2563eb" />
               <Text className="flex-1 text-sm leading-5 text-blue-900">

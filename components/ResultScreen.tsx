@@ -266,14 +266,11 @@ const ResultScreen: React.FC<ResultScreenProps> = ({ navigation, route }) => {
       <ScrollView className="flex-1" contentContainerStyle={{ flexGrow: 1 }}>
         <View className="flex-1 px-6 pt-24">
 
-        {/* Main Container */}
         <View className="mx-auto w-full max-w-md">
-          {/* Header */}
           <View className="mb-6">
             <Text className="text-2xl font-bold text-black">LogicLab Vision</Text>
           </View>
 
-          {/* Output Display with Light Bulb */}
           <View className={`mb-6 rounded-2xl p-8 ${
             output === '1' ? 'bg-green-100' : 'bg-red-100'
           }`}>
@@ -283,9 +280,7 @@ const ResultScreen: React.FC<ResultScreenProps> = ({ navigation, route }) => {
               Output
             </Text>
             <View className="items-center">
-              {/* Light Bulb Component */}
               <View className="mb-6 items-center">
-                {/* Light Bulb Glass */}
                 <Animated.View 
                   className={`h-28 w-28 items-center justify-center rounded-full border-4 ${
                     output === '1' 
@@ -296,13 +291,11 @@ const ResultScreen: React.FC<ResultScreenProps> = ({ navigation, route }) => {
                     opacity: output === '1' ? pulseOpacity : 0.6,
                     transform: [{ scale: output === '1' ? pulseScale : 1 }],
                   }}>
-                  {/* Filament */}
                   <View className={`h-16 w-16 items-center justify-center rounded-full ${
                     output === '1' ? 'bg-yellow-300' : 'bg-gray-600'
                   }`}>
                     {output === '1' ? (
                       <>
-                        {/* Glowing Filament */}
                         <View className="h-10 w-10 items-center justify-center rounded-full bg-yellow-200">
                           <View className="h-6 w-6 items-center justify-center rounded-full bg-white">
                             <MaterialCommunityIcons name="lightning-bolt" size={20} color="#fbbf24" />
@@ -311,31 +304,16 @@ const ResultScreen: React.FC<ResultScreenProps> = ({ navigation, route }) => {
                       </>
                     ) : (
                       <>
-                        {/* Off Filament */}
                         <View className="h-8 w-1 rounded bg-gray-500" />
                         <View className="absolute h-1 w-6 rounded bg-gray-500" style={{ transform: [{ rotate: '45deg' }] }} />
                         <View className="absolute h-1 w-6 rounded bg-gray-500" style={{ transform: [{ rotate: '-45deg' }] }} />
                       </>
                     )}
                   </View>
-                  
-                  {/* Light Rays when ON */}
-                  {/* {output === '1' && (
-                    <View className="absolute inset-0">
-                      <View className="absolute -left-8 -top-8 h-2 w-2 rounded-full bg-yellow-300" />
-                      <View className="absolute -right-8 -top-8 h-2 w-2 rounded-full bg-yellow-300" />
-                      <View className="absolute -left-10 top-12 h-2 w-2 rounded-full bg-yellow-300" />
-                      <View className="absolute -right-10 top-12 h-2 w-2 rounded-full bg-yellow-300" />
-                      <View className="absolute left-12 -top-10 h-2 w-2 rounded-full bg-yellow-300" />
-                      <View className="absolute right-12 -top-10 h-2 w-2 rounded-full bg-yellow-300" />
-                    </View>
-                  )} */}
                 </Animated.View>
                 
-                {/* Bulb Connector/Neck */}
                 <View className="h-3 w-10 rounded-b border-x-2 border-b-2 border-gray-400 bg-gray-300" />
                 
-                {/* Bulb Base/Socket */}
                 <View className="h-8 w-12 rounded-b-lg border-2 border-gray-400 bg-gray-600">
                   <View className="mx-auto mt-1 h-1 w-10 rounded bg-gray-500" />
                   <View className="mx-auto mt-1 h-1 w-10 rounded bg-gray-500" />
@@ -343,7 +321,6 @@ const ResultScreen: React.FC<ResultScreenProps> = ({ navigation, route }) => {
                 </View>
               </View>
               
-              {/* Status Display */}
               <View className={`rounded-full px-6 py-2 ${
                 output === '1' ? 'bg-green-500' : 'bg-red-500'
               }`}>

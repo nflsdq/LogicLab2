@@ -4,14 +4,12 @@ import { bundleResourceIO, decodeJpeg } from '@tensorflow/tfjs-react-native';
 import { File } from 'expo-file-system';
 import { manipulateAsync, SaveFormat } from 'expo-image-manipulator';
 
-// Model asset references with error handling
 let inputModelJSON: any = null;
 let inputModelWeights: any = null;
 let gateModelJSON: any = null;
 let gateModelWeights: any = null;
 let modelAssetsLoaded = false;
 
-// Load model assets safely
 const loadModelAssets = () => {
   if (modelAssetsLoaded) return;
   
@@ -38,21 +36,15 @@ const loadModelAssets = () => {
   }
 };
 
-// Initialize assets on module load
 loadModelAssets();
 
-// Labels sesuai metadata.json
 const INPUT_LABELS = ['0', '1'];
 const GATE_LABELS = ['NOT', 'AND', 'OR'];
 const IMAGE_SIZE = 224;
 
-// Cached models
 let cachedInputModel: tf.LayersModel | null = null;
 let cachedGateModel: tf.LayersModel | null = null;
 
-/**
- * Initialize TensorFlow.js backend
- */
 export const initTensorFlow = async (): Promise<boolean> => {
   try {
     console.log('Initializing TensorFlow.js...');
@@ -64,7 +56,6 @@ export const initTensorFlow = async (): Promise<boolean> => {
     console.log('TensorFlow.js ready with backend:', backend);
     console.log('Initial memory state:', JSON.stringify(tf.memory()));
     
-    // Verify model assets are loaded
     if (!modelAssetsLoaded) {
       console.warn('Model assets were not loaded on init, attempting reload...');
       loadModelAssets();
@@ -84,9 +75,6 @@ export const initTensorFlow = async (): Promise<boolean> => {
   }
 };
 
-/**
- * Load the Input classification model (0 or 1)
- */
 export const loadInputModel = async (): Promise<tf.LayersModel | null> => {
   try {
     if (cachedInputModel) {
@@ -94,7 +82,6 @@ export const loadInputModel = async (): Promise<tf.LayersModel | null> => {
       return cachedInputModel;
     }
 
-    // Ensure assets are loaded
     if (!inputModelJSON || !inputModelWeights) {
       console.error('Input model assets not available. Attempting to reload...');
       loadModelAssets();
@@ -117,7 +104,6 @@ export const loadInputModel = async (): Promise<tf.LayersModel | null> => {
     console.log('Input model loaded successfully');
     console.log('Memory after load:', JSON.stringify(tf.memory()));
     
-    // Warm up with error handling
     try {
       const dummyInput = tf.zeros([1, IMAGE_SIZE, IMAGE_SIZE, 3]);
       model.predict(dummyInput);
@@ -141,9 +127,6 @@ export const loadInputModel = async (): Promise<tf.LayersModel | null> => {
   }
 };
 
-/**
- * Load the Gate classification model (NOT, AND, OR)
- */
 export const loadGateModel = async (): Promise<tf.LayersModel | null> => {
   try {
     if (cachedGateModel) {
@@ -151,7 +134,6 @@ export const loadGateModel = async (): Promise<tf.LayersModel | null> => {
       return cachedGateModel;
     }
 
-    // Ensure assets are loaded
     if (!gateModelJSON || !gateModelWeights) {
       console.error('Gate model assets not available. Attempting to reload...');
       loadModelAssets();
@@ -174,7 +156,6 @@ export const loadGateModel = async (): Promise<tf.LayersModel | null> => {
     console.log('Gate model loaded successfully');
     console.log('Memory after load:', JSON.stringify(tf.memory()));
     
-    // Warm up with error handling
     try {
       const dummyInput = tf.zeros([1, IMAGE_SIZE, IMAGE_SIZE, 3]);
       model.predict(dummyInput);
@@ -198,9 +179,6 @@ export const loadGateModel = async (): Promise<tf.LayersModel | null> => {
   }
 };
 
-/**
- * Preprocess image tensor for Teachable Machine model
- */
 const preprocessTensor = (imageTensor: tf.Tensor3D): tf.Tensor4D => {
   return tf.tidy(() => {
     const floatImg = imageTensor.toFloat();
@@ -210,24 +188,18 @@ const preprocessTensor = (imageTensor: tf.Tensor3D): tf.Tensor4D => {
   });
 };
 
-/**
- * Process image: center crop + resize
- */
 const processImage = async (imageUri: string): Promise<{
   file: File;
   bytes: Uint8Array;
 }> => {
-  // Get image info for center crop
   const imageInfo = await manipulateAsync(imageUri, []);
   const { width, height } = imageInfo;
   console.log(`Original size: ${width}x${height}`);
   
-  // Calculate center crop (square)
   const size = Math.min(width, height);
   const originX = Math.floor((width - size) / 2);
   const originY = Math.floor((height - size) / 2);
   
-  // Center crop + resize
   const manipulated = await manipulateAsync(
     imageUri,
     [
@@ -237,16 +209,12 @@ const processImage = async (imageUri: string): Promise<{
     { compress: 0.8, format: SaveFormat.JPEG }
   );
   
-  // Create File instance and read bytes using new API
   const file = new File(manipulated.uri);
   const bytes = await file.bytes();
   
   return { file, bytes };
 };
 
-/**
- * Generic prediction function
- */
 const predict = async (
   model: tf.LayersModel,
   imageUri: string,
@@ -260,40 +228,32 @@ const predict = async (
     const startTime = Date.now();
     console.log('Starting prediction...');
     
-    // Process image
     const processStart = Date.now();
     const { file, bytes } = await processImage(imageUri);
     console.log(`Image processing took: ${Date.now() - processStart}ms`);
     
-    // Decode to tensor
     const decodeStart = Date.now();
     const imageTensor = decodeJpeg(bytes) as tf.Tensor3D;
     console.log(`Decode took: ${Date.now() - decodeStart}ms`);
     
-    // Preprocess
     const processedImage = preprocessTensor(imageTensor);
     
-    // Run prediction
     const inferenceStart = Date.now();
     const prediction = model.predict(processedImage) as tf.Tensor;
     const probabilities = await prediction.data();
     console.log(`Inference took: ${Date.now() - inferenceStart}ms`);
     
-    // Cleanup tensors
     imageTensor.dispose();
     processedImage.dispose();
     prediction.dispose();
     
-    // Cleanup temp file using new File API
     try {
       if (file.exists) {
         file.delete();
       }
     } catch {
-      // Ignore
     }
     
-    // Find max probability index
     let maxIndex = 0;
     let maxProb = probabilities[0];
     for (let i = 1; i < probabilities.length; i++) {
@@ -325,9 +285,6 @@ const predict = async (
   }
 };
 
-/**
- * Predict input value (0 or 1) from image URI
- */
 export const predictInput = async (
   model: tf.LayersModel,
   imageUri: string
@@ -335,9 +292,6 @@ export const predictInput = async (
   return predict(model, imageUri, INPUT_LABELS);
 };
 
-/**
- * Predict gate type (NOT, AND, OR) from image URI
- */
 export const predictGate = async (
   model: tf.LayersModel,
   imageUri: string
@@ -345,16 +299,10 @@ export const predictGate = async (
   return predict(model, imageUri, GATE_LABELS);
 };
 
-/**
- * Get memory info for debugging
- */
 export const getMemoryInfo = (): tf.MemoryInfo => {
   return tf.memory();
 };
 
-/**
- * Check if model assets are loaded (for debugging)
- */
 export const areAssetsLoaded = (): {
   inputModel: boolean;
   gateModel: boolean;
@@ -367,9 +315,6 @@ export const areAssetsLoaded = (): {
   };
 };
 
-/**
- * Dispose all models and free memory
- */
 export const disposeModels = (): void => {
   if (cachedInputModel) {
     cachedInputModel.dispose();

@@ -1,10 +1,5 @@
-// Logic Gate Calculations Utility
-
 export type LogicGateType = 'AND' | 'OR' | 'NOT' | 'NAND' | 'NOR' | 'XOR';
 
-/**
- * Calculate the output of a logic gate given two inputs
- */
 export const calculateLogicGate = (
   inputA: string | number,
   inputB: string | number,
@@ -31,9 +26,6 @@ export const calculateLogicGate = (
   }
 };
 
-/**
- * Generate truth table for a specific logic gate
- */
 export const generateTruthTable = (gate: LogicGateType) => {
   const combinations = ['00', '01', '10', '11'];
   
@@ -50,9 +42,6 @@ export const generateTruthTable = (gate: LogicGateType) => {
   });
 };
 
-/**
- * Get logic gate symbol (Unicode)
- */
 export const getGateSymbol = (gate: LogicGateType): string => {
   const symbols: Record<LogicGateType, string> = {
     AND: '⋀',
@@ -66,9 +55,6 @@ export const getGateSymbol = (gate: LogicGateType): string => {
   return symbols[gate] || '';
 };
 
-/**
- * Get MaterialCommunityIcons icon name for logic gate
- */
 export const getGateIconName = (gate: LogicGateType): string => {
   const icons: Record<LogicGateType, string> = {
     AND: 'gate-and',
@@ -82,9 +68,6 @@ export const getGateIconName = (gate: LogicGateType): string => {
   return icons[gate] || 'help-circle';
 };
 
-/**
- * Get all available logic gates
- */
 export const getAllLogicGates = (): LogicGateType[] => {
   return ['AND', 'OR', 'NOT', 'XOR', 'NAND', 'NOR'];
 };

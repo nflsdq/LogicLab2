@@ -30,19 +30,6 @@ const learningTopics = [
       'Contoh kasus: sistem keamanan sederhana dan penalaran boolean dasar.',
     ],
   },
-  
-  {
-    key: 'quizzes',
-    title: 'Short Quizzes',
-    description: 'Kuis singkat untuk menguji pemahaman.',
-    icon: 'check-circle',
-    color: '#2bbbbb',
-    accentBg: 'rgba(43, 187, 187, 0.15)',
-    details: [
-      'Kumpulan soal pilihan ganda dengan penjelasan jawaban otomatis.',
-      'Progress tracker untuk melihat peningkatan pemahamanmu.',
-    ],
-  },
 ];
 
 type LearnScreenNavigationProp = NativeStackNavigationProp<RootStackParamList, 'Learn'>;
@@ -115,20 +102,9 @@ const LearnScreen: React.FC<LearnScreenProps> = ({ navigation }) => {
                       name="chevron-right"
                       size={20}
                       color="#a0a0a0"
-                      // style={{ transform: [{ rotate: activeTopic === topic.key ? '90deg' : '0deg' }] }}
                     />
                   </View>
                 </View>
-                {/* {activeTopic === topic.key ? (
-                  <View className="mt-4 rounded-2xl bg-[#f7f0e3] p-4">
-                    {topic.details.map(point => (
-                      <View key={point} className="mb-3 flex-row items-start">
-                        <Feather name="minus" size={16} color="#b68c4f" />
-                        <Text className="ml-3 flex-1 text-base leading-6 text-gray-700">{point}</Text>
-                      </View>
-                    ))}
-                  </View>
-                ) : null} */}
               </TouchableOpacity>
             ))}
           </View>
